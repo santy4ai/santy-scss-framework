@@ -1,0 +1,24 @@
+@use "../abstracts/typography" as *;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: map-get($font-weights, "bold");
+	line-height: map-get($line-heights, "tight");
+}
+
+h1 {
+	font-size: fs("4xl");
+}
+h2 {
+	font-size: fs("3xl");
+}
+h3 {
+	font-size: fs("2xl");
+}
+p {
+	margin-bottom: 1rem;
+}

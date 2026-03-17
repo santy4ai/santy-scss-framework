@@ -1,0 +1,23 @@
+@use "../abstracts/variables" as *;
+
+.card {
+	background: white;
+	border-radius: $border-radius;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+	padding: 1rem;
+
+	&__header {
+		margin-bottom: 1rem;
+		font-weight: bold;
+	}
+
+	&__body {
+		color: #4b5563;
+	}
+
+	&__footer {
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid #e5e7eb;
+	}
+}

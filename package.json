@@ -1,0 +1,20 @@
+{
+	"name": "santy-scss-framework",
+	"version": "1.0.0",
+	"description": "A modern, modular BEM-based SCSS framework",
+	"main": "index.js",
+	"type": "module",
+	"scripts": {
+		"build": "sass scss/main.scss dist/main.css",
+		"watch": "sass --watch scss/main.scss dist/main.css",
+		"push": "git add . && git commit -m \"update\" && git push",
+		"tag": "git tag v1.0.0 && git push origin v1.0.0"
+	},
+	"keywords": [],
+	"author": "Santy",
+	"license": "MIT",
+	"devDependencies": {
+		"sass": "^1.71.1",
+		"prettier": "^3.2.5"
+	}
+}

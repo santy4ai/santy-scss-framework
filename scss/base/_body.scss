@@ -1,0 +1,9 @@
+@use "../abstracts/typography" as *;
+@use "../abstracts/colors" as *;
+
+body {
+	font-family: $font-family-base;
+	line-height: map-get($line-heights, "normal");
+	color: clr("dark");
+	background-color: clr("light");
+}

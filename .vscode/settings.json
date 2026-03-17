@@ -1,0 +1,24 @@
+{
+	"files.exclude": {
+		"**/.git": true,
+		"**/.svn": true,
+		"**/.hg": true,
+		"**/.DS_Store": true,
+		"**/Thumbs.db": true,
+		"**/CVS": true,
+		"**/.ruby-lsp": true,
+		"dist": true,
+		"node_modules": true,
+		// ".agent": true,
+		// ".vscode": true,
+		".gitignore": true,
+		".prettierrc": true,
+		".prettierignore": true,
+		// "package.json": true,
+		"pnpm-lock.yaml": true,
+		"README.md": true,
+		// "docs": true,
+		"**/LICENSE": true
+	},
+	"explorerExclude.backup": {}
+}

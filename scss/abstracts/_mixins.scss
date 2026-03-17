@@ -1,0 +1,24 @@
+// Global Reusable Mixins
+
+@mixin flex-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+@mixin respond-to($breakpoint) {
+	@if map-has-key($breakpoints, $breakpoint) {
+		@media (min-width: map-get($breakpoints, $breakpoint)) {
+			@content;
+		}
+	} @else {
+		@warn "Unknown breakpoint: #{$breakpoint}.";
+	}
+}
+
+@mixin glassmorphism($opacity: 0.1, $blur: 10px) {
+	background: rgba(255, 255, 255, $opacity);
+	backdrop-filter: blur($blur);
+	-webkit-backdrop-filter: blur($blur);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}

@@ -1,0 +1,22 @@
+@use "../abstracts/spacing" as *;
+
+@each $size, $value in $spacers {
+	.m-#{$size} {
+		margin: $value;
+	}
+	.p-#{$size} {
+		padding: $value;
+	}
+	.mt-#{$size} {
+		margin-top: $value;
+	}
+	.mb-#{$size} {
+		margin-bottom: $value;
+	}
+	.pt-#{$size} {
+		padding-top: $value;
+	}
+	.pb-#{$size} {
+		padding-bottom: $value;
+	}
+}

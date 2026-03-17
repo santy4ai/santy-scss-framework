@@ -1,0 +1,13 @@
+// Helper functions
+
+@function clr($key) {
+	@return map-get($colors, $key);
+}
+
+@function spc($key) {
+	@return map-get($spacers, $key);
+}
+
+@function fs($key) {
+	@return map-get($font-sizes, $key);
+}

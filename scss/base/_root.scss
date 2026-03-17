@@ -1,0 +1,7 @@
+@use "../abstracts/colors" as *;
+
+:root {
+	@each $name, $value in $colors {
+		--clr-#{$name}: #{$value};
+	}
+}

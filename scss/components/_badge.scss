@@ -1,0 +1,23 @@
+@use "../abstracts/colors" as *;
+@use "../abstracts/functions" as *;
+
+.badge {
+	display: inline-block;
+	padding: 0.25rem 0.5rem;
+	font-size: 0.75rem;
+	border-radius: 9999px;
+	background-color: clr("secondary");
+	color: white;
+
+	&--primary {
+		background-color: clr("primary");
+	}
+
+	&--success {
+		background-color: clr("success");
+	}
+
+	&--danger {
+		background-color: clr("danger");
+	}
+}

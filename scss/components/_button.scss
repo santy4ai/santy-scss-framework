@@ -1,0 +1,26 @@
+@use "../abstracts/colors" as *;
+@use "../abstracts/variables" as *;
+@use "../abstracts/functions" as *;
+
+.btn {
+	display: inline-block;
+	padding: 0.5rem 1rem;
+	border-radius: $border-radius;
+	cursor: pointer;
+	border: none;
+	transition: all $transition-speed $transition-ease;
+
+	&:hover {
+		filter: brightness(90%);
+	}
+
+	&--primary {
+		background-color: clr("primary");
+		color: white;
+	}
+
+	&--secondary {
+		background-color: clr("secondary");
+		color: white;
+	}
+}

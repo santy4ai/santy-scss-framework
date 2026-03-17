@@ -1,0 +1,7 @@
+@use "../abstracts/spacing" as *;
+
+@each $size, $value in $spacers {
+	.gap-#{$size} {
+		gap: $value;
+	}
+}

@@ -1,0 +1,24 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/colors" as *;
+@use "../abstracts/functions" as *;
+
+.input {
+	width: 100%;
+	padding: 0.5rem;
+	border: 1px solid #ddd;
+	border-radius: $border-radius;
+	transition: border-color 0.2s;
+
+	&:focus {
+		outline: none;
+		border-color: clr("primary");
+	}
+
+	&--error {
+		border-color: clr("danger");
+
+		&:focus {
+			border-color: clr("danger");
+		}
+	}
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.pnpm-debug.log*
+.agent/
+# Keep .agent/guidelines.md and scss-rule.md if needed, but usually .agent is metadata
+!.agent/guidelines.md
+!.agent/scss-rule.md
