@@ -1,23 +1,48 @@
 @use "../abstracts/colors" as *;
 @use "../abstracts/functions" as *;
+@use "../abstracts/typography" as *;
 
 .badge {
 	display: inline-block;
 	padding: 0.25rem 0.5rem;
-	font-size: 0.75rem;
+	font-size: $fs-sm;
 	border-radius: 9999px;
-	background-color: clr("secondary");
-	color: white;
+	// Color Variables (Defaults)
+	--badge-bg: #{clr("s")};
 
-	&--primary {
-		background-color: clr("primary");
+	background-color: transparent;
+	color: var(--badge-bg);
+	border: 1px solid currentColor;
+
+	&--p {
+		--badge-bg: #{clr("p")};
+	}
+
+	&--s {
+		--badge-bg: #{clr("s")};
+	}
+
+	&--a {
+		--badge-bg: #{clr("a")};
 	}
 
 	&--success {
-		background-color: clr("success");
+		--badge-bg: #{clr("success")};
 	}
 
 	&--danger {
-		background-color: clr("danger");
+		--badge-bg: #{clr("danger")};
+	}
+
+	&--warning,
+	&--warn {
+		--badge-bg: #{clr("warning")};
+	}
+
+	// Filled Modifier
+	&--f {
+		background-color: var(--badge-bg);
+		color: white;
+		border-color: transparent;
 	}
 }

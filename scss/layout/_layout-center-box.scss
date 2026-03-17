@@ -1,0 +1,25 @@
+@use "../abstracts/spacing" as *;
+
+// ─── Center Box Layout ────────────────────────
+// A layout that centers a content box both horizontally and vertically.
+// Typically used for Login, Signup, or Forgot Password pages.
+.layout-center-box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: $space-lg;
+	background-color: var(--bg-body);
+}
+
+.layout-center-box__inner {
+	width: 100%;
+	max-width: 450px;
+	background-color: var(--bg-card);
+	padding: $space-lg2;
+	border-radius: 1rem;
+	box-shadow:
+		0 20px 25px -5px rgba(0, 0, 0, 0.1),
+		0 10px 10px -5px rgba(0, 0, 0, 0.04);
+	border: 1px solid var(--border-color);
+}

@@ -1,0 +1,221 @@
+@use "sass:map";
+@use "../abstracts/spacing" as *;
+@use "../abstracts/colors" as *;
+@use "../abstracts/breakpoints" as *;
+@use "../abstracts/typography" as *;
+@use "../abstracts/variables" as *;
+
+// create auth layout related variables here, and use them in rest of the classes
+
+$menu-radius: $gap;
+$main-padding: $gap;
+$footer-padding: $gap;
+$lsb-width: 280px;
+$lsb-mini-width: 64px;
+$lsb-padding: $gap;
+$rsb-width: 260px;
+$rsb-mini-width: 64px;
+
+// ─── Variables ────────────────────────────────
+$auth-header-height: 64px !default;
+$auth-footer-height: 48px !default;
+$auth-sidebar-width: 260px !default;
+$auth-padding: $gap !default;
+
+// ─── Auth Layout ──────────────────────────────
+.lauth {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	width: 100%;
+	overflow: hidden;
+
+	&__header {
+		height: $auth-header-height;
+		flex-shrink: 0;
+		background-color: var(--bg-card);
+		border-bottom: 1px solid var(--border-color);
+		display: flex;
+		align-items: center;
+		padding: 0 $auth-padding;
+	}
+
+	&__main {
+		flex: 1;
+		display: flex;
+		overflow: hidden; // Critical for internal scrolling
+	}
+
+	&__footer {
+		height: $auth-footer-height;
+		flex-shrink: 0;
+		background-color: var(--bg-card);
+		border-top: 1px solid var(--border-color);
+		display: flex;
+		align-items: center;
+		padding: 0 $auth-padding;
+	}
+
+	&__lsb {
+		width: $lsb-width;
+		flex-shrink: 0;
+		background-color: var(--surface-1);
+		overflow-y: auto;
+		display: flex;
+		flex-direction: column;
+		transition: width $transition-speed $transition-ease;
+		border-right: 1px solid var(--border-color);
+		&__min {
+			width: $lsb-mini-width;
+			// hide title
+			.header__tgrp1,
+			.header__tgrp2 {
+				display: none;
+			}
+			.sbmenu__link__title {
+				display: none;
+			}
+			// hide mene text
+		}
+		&__content {
+			overflow: hidden;
+		}
+	}
+
+	&__rsb {
+		position: absolute;
+		right: 0;
+		height: calc(100% - $auth-header-height - $auth-footer-height);
+		overflow-y: auto;
+		background-color: var(--surface-1);
+		border-left: 1px solid var(--border-color);
+		transition: width $transition-speed $transition-ease;
+		width: $rsb-width;
+		&__min {
+			width: $rsb-mini-width;
+		}
+		&__hidden {
+			display: none;
+		}
+		&__content {
+			padding: $auth-padding;
+			overflow: hidden;
+		}
+	}
+
+	&__center {
+		flex: 1;
+		overflow-y: auto;
+		background-color: var(--bg-body);
+		padding: $auth-padding;
+	}
+	// Mini Sidebar Variants
+}
+
+// ─── Helper Components ────────────────────────
+// These are optional components often used within the sidebars
+.sbmenu {
+	list-style: none;
+	padding: $space-sm;
+	margin: 0;
+	transition: all 0.3s ease;
+
+	&__item {
+		margin-bottom: $space-sm2;
+		position: relative;
+	}
+
+	&__link {
+		display: flex;
+		align-items: center;
+		padding: $space-sm $gap;
+		border-radius: $gap;
+		color: var(--text-primary);
+		text-decoration: none;
+		transition: all 0.2s;
+
+		&__icon {
+			margin-right: $space-sm;
+			font-size: 1.25rem;
+			font-family: $ff-icon-o;
+		}
+
+		&__title {
+			margin: 0;
+			font-size: $fs-base;
+			font-weight: $fw-bold;
+			color: var(--text-primary);
+		}
+
+		&:hover {
+			background-color: var(--bg-card-hover);
+			color: var(--clr-p);
+		}
+
+		&.active {
+			background-color: var(--clr-p-alpha-10);
+			color: var(--clr-p);
+			font-weight: 500;
+		}
+	}
+	&__badge {
+		// ─── base ───────────────────────────────────
+		--badge-bg: var(--clr-p);
+		--badge-color: var(--clr-p-inv);
+
+		position: absolute;
+		top: 50%;
+		right: $space-sm;
+		transform: translateY(-50%);
+		background-color: var(--badge-bg);
+		color: var(--badge-color);
+		border-radius: 99px;
+		padding: 1px 6px;
+		font-size: 10px;
+		font-weight: 700;
+		line-height: 1.6;
+		min-width: 18px;
+		text-align: center;
+		letter-spacing: 0.02em;
+		box-shadow: 0 1px 4px color-mix(in srgb, var(--badge-bg) 40%, transparent);
+		white-space: nowrap;
+
+		// ─── variants ───────────────────────────────
+		&--p {
+			--badge-bg: var(--clr-p);
+			--badge-color: var(--clr-p-inv);
+		}
+		&--danger {
+			--badge-bg: var(--clr-danger);
+			--badge-color: #fff;
+		}
+		&--success {
+			--badge-bg: var(--clr-success);
+			--badge-color: #fff;
+		}
+		&--warn {
+			--badge-bg: var(--clr-warning);
+			--badge-color: #fff;
+		}
+		&--a {
+			--badge-bg: var(--clr-a);
+			--badge-color: var(--clr-a-inv);
+		}
+		&--mute {
+			--badge-bg: var(--surface-2);
+			--badge-color: var(--text-mute);
+			box-shadow: none;
+		}
+	}
+	&__action {
+		position: absolute;
+		top: 50%;
+		right: $space-sm;
+		transform: translateY(-50%);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--text-mute);
+		font-size: $fs-sm;
+	}
+}

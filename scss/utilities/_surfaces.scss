@@ -1,0 +1,15 @@
+@use "../abstracts/colors" as *;
+
+@for $i from 0 through 5 {
+	.surface-#{$i} {
+		background-color: var(--surface-#{$i});
+	}
+}
+
+.surface-p {
+	background-color: var(--clr-p);
+}
+
+.surface-s {
+	background-color: var(--clr-s);
+}

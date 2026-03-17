@@ -4,5 +4,16 @@
 	"singleQuote": false,
 	"trailingComma": "es5",
 	"printWidth": 100,
-	"semi": true
+	"semi": true,
+	"endOfLine": "lf",
+	"overrides": [
+		{
+			"files": "*.html",
+			"options": {
+				"printWidth": 120,
+				"htmlWhitespaceInsensitivity": "ignore",
+				"parser": "angular"
+			}
+		}
+	]
 }

@@ -1,0 +1,62 @@
+@use "../abstracts/spacing" as *;
+
+// ─── Flex Alignment Utilities ──────────────────
+// Base patterns: f + [justify-shorthand] + [align-shorthand]
+// sc: start, center
+// cc: center, center
+// bc: between, center
+// ec: end, center
+
+$flex-configs: (
+	"sc": flex-start,
+	"cc": center,
+	"bc": space-between,
+	"ec": flex-end,
+);
+
+@each $slug, $justify in $flex-configs {
+	// Base classes (e.g., .fsc, .fcc)
+	.f#{$slug} {
+		display: flex;
+		justify-content: $justify;
+		align-items: center;
+	}
+
+	// Gap variants (e.g., .fsc-g-0, .fsc-g-sm)
+	@each $key, $val in $spacers-num {
+		.f#{$slug}-g#{$key} {
+			@extend .f#{$slug};
+			gap: $val;
+		}
+	}
+}
+
+// ─── BEM Flex System ──────────────────────────
+.flex {
+	display: flex;
+
+	// Modifiers
+	&--col {
+		flex-direction: column;
+	}
+	&--wrap {
+		flex-wrap: wrap;
+	}
+
+	// Gaps
+	@each $key, $val in $spacers {
+		&--g-#{$key} {
+			gap: $val;
+		}
+	}
+
+	// Child Utilities
+	&__item {
+		&--grow {
+			flex-grow: 1;
+		}
+		&--shrink-0 {
+			flex-shrink: 0;
+		}
+	}
+}

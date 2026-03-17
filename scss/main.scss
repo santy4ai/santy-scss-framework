@@ -21,6 +21,11 @@
 @use "layout/container";
 @use "layout/grid";
 @use "layout/gap";
+@use "layout/flex";
+@use "layout/lauth";
+@use "layout/layout-center-box";
+@use "layout/layout-split";
+@use "layout/layout-positional";
 
 // 5. Components
 @use "components/button";
@@ -28,13 +33,20 @@
 @use "components/card";
 @use "components/badge";
 @use "components/modal";
+@use "components/alert";
+@use "components/list";
+@use "components/forms";
+@use "components/icon";
+@use "components/pill";
+@use "components/header";
 
 // 6. Utilities
 @use "utilities/spacing";
-@use "utilities/flex";
 @use "utilities/display";
 @use "utilities/text";
 @use "utilities/colors";
+@use "utilities/surfaces";
+@use "utilities/sizing";
 @use "utilities/visibility";
 
 // 7. Themes

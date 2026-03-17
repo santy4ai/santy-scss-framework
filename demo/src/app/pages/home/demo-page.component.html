@@ -1,0 +1,314 @@
+<header class="header">
+  <div class="header__left">
+    <div class="header__tgrp1">
+      <div class="header__tgrp1__title" style="cursor: pointer" routerLink="/">Santy Framework</div>
+      <div class="header__tgrp1__sub">Modern Component Library</div>
+    </div>
+  </div>
+
+  <div class="header__center">
+    <app-nav></app-nav>
+  </div>
+
+  <div class="header__right">
+    <div class="header__profile ml-2">
+      <div class="avatar avatar--s">SF</div>
+    </div>
+  </div>
+</header>
+
+<div class="container mt-5">
+  <!-- Typography -->
+  <section>
+    <h2 class="demo-title">Typography</h2>
+    <div>
+      <div class="txt--title">Main Title Style (.txt--title)</div>
+      <div class="txt--sub">Secondary subtitle content (.txt--sub)</div>
+      <p class="txt--mute mt-2">Muted information text (.txt--mute)</p>
+    </div>
+  </section>
+
+  <!-- Buttons & Icons -->
+  <section>
+    <h2 class="demo-title">Buttons & Icons</h2>
+    <div class="fsc-g1">
+      <button class="btn btn--p btn--f"><span class="i-mat">favorite</span> Filled Button</button>
+      <button class="btn btn--p">Outlined Button</button>
+      <button class="btn btn--p btn--d">Disabled</button>
+      <button class="btn btn--danger btn--f">delete</button>
+      <button class="btn btn--warn">warning</button>
+      <button class="btn btn--a">star</button>
+    </div>
+  </section>
+
+  <!-- Icons -->
+  <section>
+    <h2 class="demo-title">Icons</h2>
+    <div class="fsc-g2 align-start">
+      <div class="flex flex--col fsc-g2">
+        <span class="fs-sm txt--mute">Sizing (sm, base, le, xl)</span>
+        <div class="fsc-g2">
+          <span class="i-mat i-mat--sm">favorite</span>
+          <span class="i-mat">favorite</span>
+          <span class="i-mat i-mat--le">favorite</span>
+          <span class="i-mat i-mat--xl">favorite</span>
+        </div>
+      </div>
+      <div class="flex flex--col fsc-g2">
+        <span class="fs-sm txt--mute">Shapes (rect)</span>
+        <div class="fsc-g2">
+          <span class="i-mat i-mat--rect">person</span>
+          <span class="i-mat i-mat--rect i-mat--le">star</span>
+          <span class="i-mat i-mat--rect i-mat--xl">favorite</span>
+        </div>
+      </div>
+      <div class="flex flex--col fsc-g2">
+        <span class="fs-sm txt--mute">Icon Buttons (rect)</span>
+        <div class="fsc-g2">
+          <div class="i-btn i-btn--p i-btn--rect">home</div>
+          <div class="i-btn i-btn--s i-btn--rect">person</div>
+          <div class="i-btn i-btn--danger i-btn--f i-btn--rect">delete</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="demo-title">Icon Buttons</h2>
+    <div class="fsc-g2 align-start">
+      <div class="flex flex--col fsc-g2">
+        <span class="fs-sm txt--mute">Sizing (sm, regular, lg)</span>
+        <div class="fsc-g2">
+          <div class="i-btn i-btn--p i-btn--sm">edit</div>
+          <div class="i-btn i-btn--p">edit</div>
+          <div class="i-btn i-btn--p i-btn--lg">edit</div>
+        </div>
+      </div>
+      <div class="flex flex--col fsc-g2">
+        <span class="fs-sm txt--mute">Colors (Outline)</span>
+        <div class="fsc-g2">
+          <div class="i-btn i-btn--p">home</div>
+          <div class="i-btn i-btn--s">person</div>
+          <div class="i-btn i-btn--a">star</div>
+          <div class="i-btn i-btn--warn">warning</div>
+          <div class="i-btn i-btn--danger">delete</div>
+        </div>
+      </div>
+      <div class="flex flex--col fsc-g2">
+        <span class="fs-sm txt--mute">Colors (Filled)</span>
+        <div class="fsc-g2">
+          <div class="i-btn i-btn--p i-btn--f">home</div>
+          <div class="i-btn i-btn--s i-btn--f">person</div>
+          <div class="i-btn i-btn--a i-btn--f">star</div>
+          <div class="i-btn i-btn--warn i-btn--f">warning</div>
+          <div class="i-btn i-btn--danger i-btn--f">delete</div>
+        </div>
+      </div>
+      <div class="flex flex--col fsc-g2">
+        <span class="fs-sm txt--mute">Colors (Filled Rect)</span>
+        <div class="fsc-g2">
+          <div class="i-btn i-btn--p i-btn--f i-btn--rect">home</div>
+          <div class="i-btn i-btn--s i-btn--f i-btn--rect">person</div>
+          <div class="i-btn i-btn--a i-btn--f i-btn--rect">star</div>
+          <div class="i-btn i-btn--warn i-btn--f i-btn--rect">warning</div>
+          <div class="i-btn i-btn--danger i-btn--f i-btn--rect">delete</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alerts -->
+  <section>
+    <h2 class="demo-title">Alerts</h2>
+    <div class="alert alert--info"><strong>Info!</strong> This is a neutral information alert.</div>
+    <div class="alert alert--success">
+      <strong>Success!</strong> Your changes have been saved successfully.
+    </div>
+    <div class="alert alert--warning">
+      <strong>Warning!</strong> Please check your input and try again.
+    </div>
+    <div class="alert alert--danger">
+      <strong>Error!</strong> Something went wrong during the process.
+    </div>
+  </section>
+
+  <!-- Cards & Badges -->
+  <section>
+    <h2 class="demo-title">Cards & Badges</h2>
+    <div class="grid">
+      <div class="col-6">
+        <div class="card">
+          <div class="card__header">
+            <header class="header header--clean">
+              <div class="header__left">
+                <div class="header__icon">info</div>
+                <div class="header__tgrp1">
+                  <div class="header__tgrp1__title">Product Update</div>
+                  <div class="header__tgrp1__sub">New</div>
+                </div>
+              </div>
+              <div class="header__right">
+                <div class="i-btn">home</div>
+              </div>
+            </header>
+          </div>
+          <div class="card__body">
+            <p>This is a standard card component with a header, body and BEM structure.</p>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--s fs-sm">View Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card">
+          <div class="card__header">
+            <span>Status Overview</span>
+          </div>
+          <div class="card__body">
+            <div class="d-flex gap-2 mb-3">
+              <span class="badge badge--success">Active</span>
+              <span class="badge badge--danger">Urgent</span>
+            </div>
+            <p>Cards are modular and work seamlessly with the 12-column grid.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pills -->
+  <section>
+    <h2 class="demo-title">Pills</h2>
+    <div class="fsc-g-sm">
+      <span class="pill pill--p">Primary pill</span>
+      <span class="pill pill--s">Secondary</span>
+      <span class="pill pill--danger pill--f">Danger Filled</span>
+      <span class="pill pill--warn pill--f">Warning Filled</span>
+      <span class="pill pill--a">Accent</span>
+      <span class="pill pill--p pill--i">Interactive Pill</span>
+    </div>
+  </section>
+
+  <!-- Forms -->
+  <section>
+    <h2 class="demo-title">Forms</h2>
+    <div class="card" style="max-width: 600px; margin: 0 auto">
+      <form class="form" (submit)="$event.preventDefault()">
+        <div class="form__group">
+          <label class="form__label">Email Address</label>
+          <input type="email" class="form__control" placeholder="name@example.com" />
+          <span class="form__helper">We'll never share your email with third parties.</span>
+        </div>
+        <div class="form__group">
+          <label class="form__label">Category</label>
+          <select class="form__control">
+            <option>Support Request</option>
+            <option>Feature Suggestion</option>
+            <option>Billing Issue</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label class="form__label">Message</label>
+          <textarea class="form__control" rows="3"></textarea>
+        </div>
+        <div class="form__group">
+          <div class="form__check">
+            <input type="checkbox" id="check1" class="form__check-input" />
+            <label for="check1" class="form__check-label">Accept terms and conditions</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--p">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Flex Layout Variants -->
+  <section>
+    <h2 class="demo-title">Flex Layout Variants</h2>
+
+    <div class="card p-5">
+      <header class="header w-100">
+        <div class="header__left">
+          <h2 class="header__title">Flex Layout Variants</h2>
+          <p class="header__subtitle">
+            Flex utilities are used to align items in a flex container.
+          </p>
+        </div>
+        <div class="header__right">
+          <button class="btn btn--p">Get Started</button>
+        </div>
+      </header>
+
+      <h5>fsc-g1 (Start, Center, Base Gap)</h5>
+      <div class="fsc-g1 surface-1 p-2 mb-3">
+        <div class="surface-0 p-2">Item 1</div>
+        <div class="surface-0 p-2">Item 2</div>
+        <div class="surface-0 p-2">Item 3</div>
+      </div>
+
+      <h5>fcc-g2 (Center, Center, Large Gap)</h5>
+      <div class="fcc-g2 surface-1 p-2 mb-3">
+        <div class="surface-0 p-2">Item 1</div>
+        <div class="surface-0 p-2">Item 2</div>
+      </div>
+
+      <h5>fbc (Between, Center, No Gap)</h5>
+      <div class="fbc surface-1 p-2">
+        <div class="surface-0 p-2">Left</div>
+        <div class="surface-0 p-2">Right</div>
+      </div>
+
+      <h5>Vertical with Gap (.flex--col .flex--g1)</h5>
+      <div class="flex flex--col flex--g1 surface-1 p-3 mb-4">
+        <div class="surface-0 p-2">Item 1</div>
+        <div class="surface-0 p-2">Item 2</div>
+        <div class="surface-0 p-2">Item 3</div>
+      </div>
+      <div class="flex flex--col flex--g2 surface-1 p-3 mb-4">
+        <div class="surface-0 p-2">Item 1</div>
+        <div class="surface-0 p-2">Item 2</div>
+        <div class="surface-0 p-2">Item 3</div>
+      </div>
+
+      <h5>Horizontal Between (.fbc)</h5>
+      <div class="fbc surface-1 p-3 mb-4">
+        <span>Left Side</span>
+        <div class="fsc-g1">
+          <button class="btn btn--s btn--o fs-sm">Action 1</button>
+          <button class="btn btn--p fs-sm">Action 2</button>
+        </div>
+      </div>
+
+      <h5>Items with Grow (.flex__item--grow)</h5>
+      <div class="flex flex--g1 surface-1 p-3">
+        <div class="surface-s p-2">Fixed</div>
+        <div class="flex__item--grow surface-p p-2 text-white">flex__item--grow</div>
+        <div class="surface-s p-2">Fixed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lists -->
+  <section>
+    <h2 class="demo-title">Lists</h2>
+    <div class="grid">
+      <div class="col-6">
+        <h5>Standard BEM List</h5>
+        <ul class="list">
+          <li class="list__item">Feature A: Responsive Grid</li>
+          <li class="list__item">Feature B: Modular Components</li>
+          <li class="list__item">Feature C: Design Tokens</li>
+        </ul>
+      </div>
+      <div class="col-6">
+        <h5>Flush List Modifier</h5>
+        <ul class="list list--flush">
+          <li class="list__item">Item without horizontal padding</li>
+          <li class="list__item">Perfect for sidebar menus</li>
+          <li class="list__item">Clean separators</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

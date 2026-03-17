@@ -1,0 +1,188 @@
+@use "sass:map";
+@use "../abstracts/spacing" as *;
+@use "../abstracts/colors" as *;
+@use "../abstracts/typography" as *;
+@use "../abstracts/zindex" as *;
+@use "../abstracts/variables" as *;
+
+$hdr-bg: var(--surface-1);
+$hdr-border: 1px solid var(--border-color);
+$hdr-padding: $gap;
+
+.header {
+	width: 100%;
+	background-color: $hdr-bg;
+	border-bottom: $hdr-border;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 $hdr-padding;
+	min-height: 56px;
+
+	&--clean {
+		background-color: transparent;
+		border: none;
+		box-shadow: none;
+		border-bottom: none;
+		padding: 0;
+	}
+
+	&__left,
+	&__center,
+	&__right {
+		display: flex;
+		align-items: center;
+	}
+
+	&__left {
+		flex: 0 0 auto;
+		gap: $gap-sm;
+	}
+
+	&__center {
+		flex: 1 1 auto;
+		justify-content: center;
+		padding: 0 $gap;
+	}
+
+	&__right {
+		flex: 0 0 auto;
+		gap: $gap-sm;
+		justify-content: flex-end;
+	}
+
+	// ─── Header Elements ─────────────────────────
+	&__icon {
+		width: 42px;
+		height: 42px;
+		background-color: var(--surface-3);
+		border-radius: 0.25rem;
+		color: var(--clr-p);
+		font-size: 1.5rem;
+		font-family: $ff-icon-o;
+		user-select: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	&__icon-btn {
+		font-size: 1.25rem;
+		color: var(--text-body);
+		font-family: $ff-icon-o;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		transition: all $transition-speed $transition-ease;
+		user-select: none;
+
+		&:hover {
+			background-color: var(--hover-overlay);
+			color: var(--clr-p);
+		}
+	}
+
+	&__tgrp1 {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.2;
+		&__title {
+			margin: 0;
+			font-size: $fs-base;
+			font-weight: $fw-bold;
+			color: var(--text-primary);
+		}
+
+		&__sub {
+			margin: 0;
+			font-size: $fs-sm;
+			color: var(--text-body);
+			opacity: 0.8;
+		}
+	}
+
+	&__tgrp2 {
+		display: flex;
+		flex-direction: row;
+		line-height: 1.2;
+		&__title {
+			margin: 0;
+			color: red;
+			font-size: $fs-base;
+			font-weight: $fw-bold;
+			color: var(--text-primary);
+		}
+	}
+
+	// ─── Header Action Items ─────────────────────
+	&__action {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		.badge {
+			position: absolute;
+			top: -4px;
+			right: -4px;
+			min-width: 18px;
+			height: 18px;
+			padding: 0 4px;
+			font-size: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 50%;
+			border: 2px solid var(--bg-card);
+		}
+	}
+
+	// ─── Profile/Avatar in Header ────────────────
+	&__profile {
+		cursor: pointer;
+		margin-left: $gap-sm;
+		transition: transform 0.2s;
+
+		&:hover {
+			transform: scale(1.05);
+		}
+	}
+}
+
+// Optional support for avatar within header if not defined globally
+.avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background-color: var(--clr-p-alpha-10);
+	color: var(--clr-p);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: $fw-bold;
+	font-size: $fs-sm;
+	overflow: hidden;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&--s {
+		width: 32px;
+		height: 32px;
+		font-size: 0.75rem;
+	}
+
+	&--lg {
+		width: 48px;
+		height: 48px;
+		font-size: $fs-base;
+	}
+}

@@ -1,0 +1,62 @@
+// ─── Position Utility Classes ─────────────────
+// These classes help place elements within a relative container.
+
+// Base Position Types
+.pos-rel { position: relative !important; }
+.pos-abs { position: absolute !important; }
+.pos-fix { position: fixed !important; }
+.pos-stk { position: sticky !important; }
+
+// Alignment Shortcuts (Absolute/Fixed)
+.abs-t0 { top: 0; position: absolute !important;}
+.abs-b0 { bottom: 0; position: absolute !important;}
+.abs-l0 { left: 0; position: absolute !important;}
+.abs-r0 { right: 0; position: absolute !important;}
+
+// Corners
+.abs-tl { top: 0; left: 0; position: absolute !important;}
+.abs-tr { top: 0; right: 0; position: absolute !important;}
+.abs-bl { bottom: 0; left: 0; position: absolute !important;}
+.abs-br { bottom: 0; right: 0; position: absolute !important;}
+
+// Centering & Midpoints
+.abs-cc {
+	top: 50%;
+	left: 50%;
+	position: absolute !important;
+	transform: translate(-50%, -50%);
+}
+
+.abs-tc {
+	top: 0;
+	left: 50%;
+	position: absolute !important;
+	transform: translateX(-50%);
+}
+
+.abs-bc {
+	bottom: 0;
+	left: 50%;
+	position: absolute !important;
+	transform: translateX(-50%);
+}
+
+.abs-lc {
+	left: 0;
+	top: 50%;
+	position: absolute !important;
+	transform: translateY(-50%);
+}
+
+.abs-rc {
+	right: 0;
+	top: 50%;
+	position: absolute !important;
+	transform: translateY(-50%);
+}
+
+// Z-Index helpers (optional but common with positioning)
+.z-1 { z-index: 10; }
+.z-2 { z-index: 100; }
+.z-3 { z-index: 1000; }
+.z-max { z-index: 9999; }

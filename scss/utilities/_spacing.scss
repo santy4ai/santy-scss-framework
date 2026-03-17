@@ -1,6 +1,6 @@
 @use "../abstracts/spacing" as *;
 
-@each $size, $value in $spacers {
+@each $size, $value in $spacers-num {
 	.m-#{$size} {
 		margin: $value;
 	}

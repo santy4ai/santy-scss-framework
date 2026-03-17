@@ -1,14 +1,59 @@
-// Color variables and maps
+@use "sass:color";
+
+// ─── Brand / Semantic Colors ───────────────────
+// Only change $col-p — secondary and accent derive from it automatically.
+$col-p: #2f78dd;
+$col-s: color.mix(#94a3b8, $col-p, 70%); // desaturated/muted tone
+$col-a: color.adjust($col-p, $hue: 60deg); // hue-shifted to violet/purple
+
+// ─── State Colors ──────────────────────────────
+$col-success: #22c55e;
+$col-info: #3b82f6;
+$col-warning: #f59e0b;
+$col-danger: #ef4444;
+
+// ─── Neutral Colors ────────────────────────────
+$col-light: #f8fafc;
+$col-dark: #0f172a;
+$col-white: #ffffff;
+$col-black: #000000;
+
+// ─── Semantic Color Map ────────────────────────
 $colors: (
-	"primary": #3b82f6,
-	"secondary": #64748b,
-	"success": #22c55e,
-	"danger": #ef4444,
-	"warning": #f59e0b,
-	"info": #3b82f6,
-	"light": #f8fafc,
-	"dark": #0f172a,
+	"p": $col-p,
+	"s": $col-s,
+	"a": $col-a,
+	"success": $col-success,
+	"info": $col-info,
+	"warning": $col-warning,
+	"danger": $col-danger,
+	"light": $col-light,
+	"dark": $col-dark,
+	"white": $col-white,
+	"black": $col-black,
 );
 
-$white: #ffffff;
-$black: #000000;
+// ─── Surface Scale ─────────────────────────────
+// Only change $surface-0 — all derived levels update automatically.
+$surface-0: #f1f5f9;
+$surface-1: color.mix(white, $surface-0, 20%);
+$surface-2: color.mix(white, $surface-0, 40%);
+$surface-3: color.mix(white, $surface-0, 60%);
+$surface-4: color.mix(white, $surface-0, 80%);
+$surface-5: #ffffff;
+
+$surface-border-1: color.mix($col-dark, $surface-0, 4%);
+$surface-border-2: color.mix($col-dark, $surface-0, 8%);
+$surface-border-3: color.mix($col-dark, $surface-0, 12%);
+$surface-border-4: color.mix($col-dark, $surface-0, 16%);
+$surface-border-5: color.mix($col-dark, $surface-0, 20%);
+
+// Surface map — for loop-based usage and the surface() function
+$surfaces: (
+	0: $surface-0,
+	1: $surface-1,
+	2: $surface-2,
+	3: $surface-3,
+	4: $surface-4,
+	5: $surface-5,
+);

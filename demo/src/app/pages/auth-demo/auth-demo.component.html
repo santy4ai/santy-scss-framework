@@ -1,0 +1,164 @@
+<div class="lauth">
+  <header class="header">
+    <div class="header__left">
+      <i class="i-mat header__icon">menu</i>
+      <div class="header__tgrp1">
+        <h1 class="header__tgrp1__title">Santy Admin</h1>
+        <span class="header__tgrp1__sub">Enterprise Cloud Dashboard</span>
+      </div>
+    </div>
+
+    <div class="header__center">
+      <div class="form__group m-0" style="width: 300px">
+        <input
+          type="text"
+          class="form__control"
+          placeholder="Search resources..."
+          style="border-radius: 99px"
+        />
+      </div>
+    </div>
+
+    <div class="header__right">
+      <app-nav></app-nav>
+      <div class="header__action">
+        <div class="i-btn i-btn--s">
+          <i class="i-mat">notifications</i>
+        </div>
+        <span class="badge badge--danger badge--f">3</span>
+      </div>
+      <div class="header__action">
+        <div class="i-btn i-btn--s">
+          <i class="i-mat">mail</i>
+        </div>
+      </div>
+      <div class="header__profile">
+        <div class="avatar">JD</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="lauth__main">
+    <aside class="lauth__lsb" [ngClass]="{ lauth__lsb__min: sidebarMini() }">
+      <div class="header">
+        <div class="header__left">
+          <div class="header__tgrp2">
+            <h1 class="header__tgrp2__title">MENU ITEMS</h1>
+          </div>
+        </div>
+        <div class="header__right">
+          <span class="header__icon-btn" (click)="toggleSidebar()">
+            {{ sidebarMini() ? 'dock_to_right' : 'dock_to_left' }}
+          </span>
+        </div>
+      </div>
+      <div class="lauth__lsb__content">
+        <ul class="sbmenu">
+          <li class="sbmenu__item">
+            <a class="sbmenu__link" routerLink="/auth" routerLinkActive="active">
+              <span class="sbmenu__link__icon">dashboard</span>
+              <span class="sbmenu__link__title">Dashboard</span>
+            </a>
+            <div class="sbmenu__badge">12</div>
+          </li>
+          <li class="sbmenu__item">
+            <a class="sbmenu__link" href="javascript:void(0)">
+              <span class="sbmenu__link__icon">analytics</span>
+              <span class="sbmenu__link__title">Analytics</span>
+            </a>
+            <div class="sbmenu__action">
+              <span class="i-btn">settings</span>
+            </div>
+          </li>
+          <li class="sbmenu__item">
+            <a class="sbmenu__link" href="javascript:void(0)">
+              <span class="sbmenu__link__icon">people</span>
+              <span class="sbmenu__link__title">Users</span>
+            </a>
+          </li>
+          <li class="sbmenu__item">
+            <a class="sbmenu__link" href="javascript:void(0)">
+              <span class="sbmenu__link__icon">settings</span>
+              <span class="sbmenu__link__title">Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="lauth__center">
+      <h1>Dashboard Content</h1>
+      <p class="txt--mute">
+        This area occupies the full remaining width and height, with independent scrolling.
+      </p>
+
+      <div class="grid mt-4">
+        <div class="col-4">
+          <div class="card p-4">
+            <h4 class="mt-0">Revenue</h4>
+            <div class="fs-xl fw-bold text-p">$24,500</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card p-4">
+            <h4 class="mt-0">Active Users</h4>
+            <div class="fs-xl fw-bold text-s">1,240</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card p-4">
+            <h4 class="mt-0">Uptime</h4>
+            <div class="fs-xl fw-bold text-w">99.9%</div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="card mt-4"
+        style="height: 600px; display: flex; align-items: center; justify-content: center"
+      >
+        <div class="txt--c">
+          <i class="i-mat text-p" style="font-size: 4rem">layers</i>
+          <h3>Main Scrollable Content</h3>
+          <p>Scroll down to see the fixed footer stay in place.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside
+      class="lauth__rsb"
+      [ngClass]="{
+        lauth__rsb__min: sidebarRightMini(),
+        lauth__rsb__hidden: sidebarRightHidden(),
+      }"
+    >
+      <header class="header">
+        <div class="header__left">
+          <span class="header__icon-btn" (click)="toggleSidebarRight()">{{
+            sidebarRightMini() ? 'dock_to_right' : 'dock_to_left'
+          }}</span>
+        </div>
+        <div class="header__right">
+          <span class="header__icon-btn" (click)="toggleSidebarRightHidden()">close</span>
+        </div>
+      </header>
+      <div class="lauth__rsb__content">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat itaque earum magni eius
+          molestias cumque, adipisci eligendi at! Pariatur fugit minus nihil tempore ut provident
+          accusantium modi consequuntur facilis numquam.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="lauth__footer">
+    <div class="fbc-g-base w-100 fs-sm txt--mute">
+      <div>© 2026 Santy Framework</div>
+      <div class="fsc-g-sm">
+        <a href="#" class="txt--mute">Privacy</a>
+        <a href="#" class="txt--mute">Terms</a>
+      </div>
+    </div>
+  </footer>
+</div>

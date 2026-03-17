@@ -7,9 +7,12 @@
 	"scripts": {
 		"build": "sass scss/main.scss dist/main.css",
 		"watch": "sass --watch scss/main.scss dist/main.css",
+		"demo": "cd demo && pnpm start",
+		"demo:install": "cd demo && pnpm install",
 		"push": "git add . && git commit -m \"update\" && git push",
 		"tag": "git tag v1.0.0 && git push origin v1.0.0"
 	},
+
 	"keywords": [],
 	"author": "Santy",
 	"license": "MIT",

@@ -1,0 +1,53 @@
+@use "../abstracts/colors" as *;
+@use "../abstracts/functions" as *;
+@use "../abstracts/typography" as *;
+@use "../abstracts/variables" as *;
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.25rem 0.75rem;
+	font-size: $fs-sm;
+	font-weight: $fw-medium;
+	border-radius: 999px;
+	border: 1px solid currentColor;
+	background-color: transparent;
+	transition: all $transition-speed $transition-ease;
+	cursor: default;
+
+	// Default color variable
+	--pill-bg: #{clr("s")};
+	color: var(--pill-bg);
+
+	&--p {
+		--pill-bg: #{clr("p")};
+	}
+	&--s {
+		--pill-bg: #{clr("s")};
+	}
+	&--danger {
+		--pill-bg: #{clr("danger")};
+	}
+	&--warn {
+		--pill-bg: #{clr("warning")};
+	}
+	&--a {
+		--pill-bg: #{clr("a")};
+	}
+
+	// Filled Modifier
+	&--f {
+		background-color: var(--pill-bg);
+		color: white;
+		border-color: transparent;
+	}
+
+	// Interactive modifier if needed
+	&--i {
+		cursor: pointer;
+		&:hover {
+			background-color: var(--btn-hover-overlay);
+			color: #{clr("p")};
+		}
+	}
+}

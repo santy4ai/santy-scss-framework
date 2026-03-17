@@ -1,4 +1,20 @@
-body.dark-theme {
-	--bg-color: #1a1a1a;
-	--text-color: #ffffff;
+@use "../abstracts/colors" as *;
+@use "../abstracts/functions" as *;
+
+.dark-theme {
+	--bg-body: #111827; // Custom deep dark
+	--text-body: #{clr("light")};
+	--bg-card: #1f2937; // Slightly lighter for cards
+	--border-color: #374151;
+
+	// Surface scale for dark mode
+	--surface-0: #111827;
+	--surface-1: #1f2937;
+	--surface-2: #374151;
+	--surface-3: #4b5563;
+	--surface-4: #6b7280;
+	--surface-5: #9ca3af;
+
+	--btn-hover-overlay: rgba(255, 255, 255, 0.08);
+	--text-muted: #94a3b8;
 }

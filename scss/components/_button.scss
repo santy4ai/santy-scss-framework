@@ -1,26 +1,116 @@
 @use "../abstracts/colors" as *;
 @use "../abstracts/variables" as *;
 @use "../abstracts/functions" as *;
+@use "../abstracts/spacing" as *;
+@use "../abstracts/typography" as *;
+
+// btn variables here e.g.
+$btn-padding: 0.25rem 0.5rem;
+$btn-border-radius: 1rem;
+$btn-border-width: 1px;
+$btn-transition-speed: $transition-speed;
+$btn-transition-ease: $transition-ease;
+$btn-hover-overlay: var(--hover-overlay);
 
 .btn {
 	display: inline-block;
-	padding: 0.5rem 1rem;
-	border-radius: $border-radius;
+	padding: $btn-padding;
+	border-radius: $btn-border-radius;
 	cursor: pointer;
 	border: none;
-	transition: all $transition-speed $transition-ease;
+	transition: all $btn-transition-speed $btn-transition-ease;
+
+	// Color Variables (Defaults)
+	--btn-bg: #{clr("s")};
+
+	background-color: transparent;
+	color: var(--btn-bg);
+	border: $btn-border-width solid currentColor;
 
 	&:hover {
-		filter: brightness(90%);
+		background-color: $btn-hover-overlay;
 	}
 
-	&--primary {
-		background-color: clr("primary");
-		color: white;
+	&--p {
+		--btn-bg: #{clr("p")};
 	}
 
-	&--secondary {
-		background-color: clr("secondary");
+	&--s {
+		--btn-bg: #{clr("s")};
+	}
+
+	&--danger {
+		--btn-bg: #{clr("danger")};
+	}
+
+	&--warn {
+		--btn-bg: #{clr("warning")};
+	}
+
+	&--a {
+		--btn-bg: #{clr("a")};
+	}
+
+	// Filled Modifier
+	&--f {
+		background-color: var(--btn-bg);
 		color: white;
+		border-color: transparent;
+
+		&:hover {
+			background-color: var(--btn-bg);
+			filter: brightness(92%);
+		}
+	}
+
+	&--d,
+	&:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+		pointer-events: none;
+		filter: none;
 	}
 }
+
+
+
+.btn-group {
+	display: inline-flex;
+	align-items: center;
+	background-color: var(--bg-card);
+	padding: $gap-sm2;
+	border-radius: 2rem;
+	border: 1px solid var(--border-color);
+	gap: $gap-sm2;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+	&__item {
+		// Reset/Override base btn styles for group context
+		border: none !important;
+		border-radius: 2rem !important;
+		font-size: $fs-sm;
+		padding: $space-sm1 $space;
+		transition: all $transition-speed $transition-ease;
+		color: var(--text-body);
+		background-color: transparent;
+		cursor: pointer;
+
+		&:hover {
+			background-color: var(--hover-overlay);
+			color: #{clr("p")};
+		}
+
+		&.active,
+		&--active {
+			background-color: #{clr("p")};
+			color: white;
+
+			&:hover {
+				filter: brightness(110%);
+				color: white;
+			}
+		}
+	}
+}
+
+

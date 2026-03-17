@@ -1,0 +1,134 @@
+@use "../abstracts/typography" as *;
+@use "../abstracts/colors" as *;
+@use "../abstracts/variables" as *;
+@use "../abstracts/functions" as *;
+
+// Icon Button Variables (Sync with _button.scss)
+$i-btn-transition: all $transition-speed $transition-ease;
+$i-btn-hover-overlay: var(--hover-overlay);
+
+.i-mat {
+	font-family: $ff-icon-o;
+	font-weight: 400;
+	font-style: normal;
+	font-size: $fs-base;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	text-transform: none;
+	letter-spacing: normal;
+	word-wrap: normal;
+	white-space: nowrap;
+	direction: ltr;
+	vertical-align: middle;
+
+	/* Support for all WebKit browsers. */
+	-webkit-font-smoothing: antialiased;
+	/* Support for Safari and Chrome. */
+	text-rendering: optimizeLegibility;
+	/* Support for Firefox. */
+	-moz-osx-font-smoothing: grayscale;
+	/* OS-level font smoothing */
+	font-feature-settings: "liga";
+
+	// ─── Sizing ─────────────────────────────────
+	&--sm {
+		font-size: 0.8125rem;
+	}
+	&--le {
+		// assuming large/extra size as requested
+		font-size: 1.5rem;
+	}
+	&--xl {
+		font-size: 2rem;
+	}
+
+	// ─── Shapes ─────────────────────────────────
+	&--rect {
+		width: 2.5em;
+		height: 2.5em;
+		background-color: var(--surface-2);
+		color: var(--text-primary);
+	}
+}
+
+.i-btn {
+	@extend .i-mat;
+	cursor: pointer;
+	background-color: transparent;
+	padding: 0.25rem;
+	border-radius: 50%;
+	aspect-ratio: 1 / 1;
+	line-height: 1;
+	transition: $i-btn-transition;
+
+	// Default color variable
+	--btn-bg: #{clr("s")};
+	color: var(--btn-bg);
+
+	&:hover {
+		background-color: color-mix(in srgb, var(--btn-bg) 12%, transparent);
+		color: var(--btn-bg);
+		transform: scale(1.1);
+	}
+
+	&:active {
+		transform: scale(0.95);
+		background-color: color-mix(in srgb, var(--btn-bg) 20%, transparent);
+	}
+
+	// Variants
+	&--p {
+		--btn-bg: #{clr("p")};
+	}
+	&--s {
+		--btn-bg: #{clr("s")};
+	}
+	&--danger {
+		--btn-bg: #{clr("danger")};
+	}
+	&--warn {
+		--btn-bg: #{clr("warning")};
+	}
+	&--a {
+		--btn-bg: #{clr("a")};
+	}
+
+	// Filled Modifier
+	&--f {
+		background-color: var(--btn-bg);
+		color: white;
+		border-color: transparent;
+
+		&:hover {
+			background-color: var(--btn-bg);
+			filter: brightness(92%);
+		}
+	}
+
+	// Sizing
+	&--sm {
+		padding: 0.25rem;
+		font-size: 1rem;
+	}
+
+	&--lg {
+		padding: 0.75rem;
+		font-size: 1.5rem;
+	}
+
+	// ─── Shapes ─────────────────────────────────
+	&--rect {
+		color: var(--text-primary);
+		border-radius: 0;
+	}
+
+	// Disabled State
+	&--d,
+	&:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+		pointer-events: none;
+	}
+}

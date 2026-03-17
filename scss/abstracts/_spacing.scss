@@ -1,17 +1,45 @@
-// Spacing variables (padding, margin, etc.)
-$spacing-unit: 0.25rem;
+// ─── Spacing Scale ─────────────────────────────
+// Change $space-base to proportionally shift all spacing values.
+$space-base: 1rem;
 
+// Base
+$space-0: 0;
+$space: $space-base * 1; // 16px — center of the scale
+$space-sm: $space-base * 0.5; // 8px
+$space-sm1: $space-base * 0.25; // 4px
+$space-sm2: $space-base * 0.125; // 2px
+$space-lg: $space-base * 1.5; // 24px
+$space-lg1: $space-base * 2; // 32px
+$space-lg2: $space-base * 3; // 48px
+
+// Map — used internally for utility class generation
 $spacers: (
-	0: 0,
-	1: $spacing-unit,
-	2: $spacing-unit * 2,
-	3: $spacing-unit * 3,
-	4: $spacing-unit * 4,
-	5: $spacing-unit * 5,
-	6: $spacing-unit * 6,
-	8: $spacing-unit * 8,
-	10: $spacing-unit * 10,
-	12: $spacing-unit * 12,
-	16: $spacing-unit * 16,
-	20: $spacing-unit * 20,
+	"0": $space-0,
+	"sm2": $space-sm2,
+	"sm1": $space-sm1,
+	"sm": $space-sm,
+	"base": $space,
+	"lg": $space-lg,
+	"lg1": $space-lg1,
+	"lg2": $space-lg2,
 );
+
+$spacers-num: (
+	"0": $space-0,
+	"1": $space-sm2,
+	"2": $space-sm1,
+	"3": $space-sm,
+	"4": $space,
+	"5": $space-lg,
+	"6": $space-lg1,
+	"7": $space-lg2,
+);
+
+// ─── Gap ───────────────────────────────────────
+$gap-sm2: $space-sm2;
+$gap-sm1: $space-sm1;
+$gap-sm: $space-sm;
+$gap: $space;
+$gap-lg: $space-lg;
+$gap-lg1: $space-lg1;
+$gap-lg2: $space-lg2;

@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "../abstracts/typography" as *;
 
 h1,
@@ -6,18 +7,20 @@ h3,
 h4,
 h5,
 h6 {
-	font-weight: map-get($font-weights, "bold");
-	line-height: map-get($line-heights, "tight");
+	font-weight: $fw-bold;
+	line-height: $lh-tight;
 }
 
 h1 {
-	font-size: fs("4xl");
+	font-size: $fs-lg;
 }
+
 h2 {
-	font-size: fs("3xl");
+	font-size: $fs-base;
 }
+
 h3 {
-	font-size: fs("2xl");
+	font-size: $fs-sm;
 }
 p {
 	margin-bottom: 1rem;

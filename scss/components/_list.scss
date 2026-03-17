@@ -1,0 +1,28 @@
+@use "../abstracts/spacing" as *;
+
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&__item {
+		padding: $space-sm1 0;
+		border-bottom: 1px solid var(--border-color);
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	&--flush {
+		.list__item {
+			padding-left: 0;
+			padding-right: 0;
+		}
+	}
+
+	&--ordered {
+		list-style: decimal;
+		padding-left: $space-lg;
+	}
+}

@@ -1,9 +1,11 @@
+@use "sass:map";
 @use "../abstracts/typography" as *;
 @use "../abstracts/colors" as *;
 
 body {
-	font-family: $font-family-base;
-	line-height: map-get($line-heights, "normal");
-	color: clr("dark");
-	background-color: clr("light");
+	font-family: $ff-base;
+	line-height: map.get($line-heights, "normal");
+	color: var(--text-body);
+	background-color: var(--bg-body);
+	padding-top: 80px; // Offset for fixed header
 }

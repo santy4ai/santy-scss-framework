@@ -1,4 +1,16 @@
-body.light-theme {
-	--bg-color: #ffffff;
-	--text-color: #000000;
+@use "../abstracts/colors" as *;
+@use "../abstracts/functions" as *;
+
+:root {
+	--bg-body: #{clr("light")};
+	--text-body: #{clr("dark")};
+	--bg-card: #{clr("white")};
+	--border-color: #e5e7eb;
+
+	@each $level, $color in $surfaces {
+		--surface-#{$level}: #{$color};
+	}
+
+	--btn-hover-overlay: rgba(15, 23, 42, 0.05); // clr-alpha("dark", 0.05)
+	--text-muted: #64748b;
 }

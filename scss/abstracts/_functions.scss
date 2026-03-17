@@ -1,13 +1,93 @@
-// Helper functions
+@use "sass:color";
+@use "sass:map";
+@use "colors" as *;
+@use "spacing" as *;
+@use "typography" as *;
 
+// ─────────────────────────────────────────────
+// Map Accessor Functions
+// ─────────────────────────────────────────────
+
+/// Get a color from the $colors map
+/// Usage: clr("primary")
 @function clr($key) {
-	@return map-get($colors, $key);
+	@if not map.has-key($colors, $key) {
+		@warn "Color key '#{$key}' not found in $colors map.";
+	}
+	@return map.get($colors, $key);
 }
 
+/// Get a spacing value from the $spacers map
+/// Usage: spc("sm"), spc("lg1"), spc("base")
+/// Keys: 0, sm2, sm1, sm, base, lg, lg1, lg2
 @function spc($key) {
-	@return map-get($spacers, $key);
+	@if not map.has-key($spacers, $key) {
+		@warn "Spacing key '#{$key}' not found in $spacers map. Valid keys: 0, sm2, sm1, sm, base, lg, lg1, lg2.";
+	}
+	@return map.get($spacers, $key);
 }
 
+/// Get a font size from the $font-sizes map
+/// Usage: fs("lg")
 @function fs($key) {
-	@return map-get($font-sizes, $key);
+	@if not map.has-key($font-sizes, $key) {
+		@warn "Font size key '#{$key}' not found in $font-sizes map.";
+	}
+	@return map.get($font-sizes, $key);
+}
+
+// ─────────────────────────────────────────────
+// Color Manipulation Functions
+// ─────────────────────────────────────────────
+
+/// Lighten a color from the $colors map by a percentage
+/// Usage: clr-lighten("primary", 20%)
+@function clr-lighten($key, $amount) {
+	@return color.mix(white, clr($key), $amount);
+}
+
+/// Darken a color from the $colors map by a percentage
+/// Usage: clr-darken("primary", 20%)
+@function clr-darken($key, $amount) {
+	@return color.mix(black, clr($key), $amount);
+}
+
+/// Apply transparency (alpha) to a color from the $colors map
+/// Usage: clr-alpha("primary", 0.5)
+@function clr-alpha($key, $alpha) {
+	@return color.change(clr($key), $alpha: $alpha);
+}
+
+/// Create a tinted version of a color (mixed with white, alias for clr-lighten)
+/// Usage: clr-tint("success", 30%)
+@function clr-tint($key, $amount) {
+	@return color.mix(white, clr($key), $amount);
+}
+
+/// Create a shaded version of a color (mixed with black, alias for clr-darken)
+/// Usage: clr-shade("danger", 30%)
+@function clr-shade($key, $amount) {
+	@return color.mix(black, clr($key), $amount);
+}
+
+/// Get the contrast color (black or white) for a given $colors map key
+/// Usage: clr-contrast("primary")
+@function clr-contrast($key) {
+	$color: clr($key);
+	$r: color.channel($color, "red", $space: rgb);
+	$g: color.channel($color, "green", $space: rgb);
+	$b: color.channel($color, "blue", $space: rgb);
+	// Calculate relative luminance
+	$luminance: ($r * 0.299 + $g * 0.587 + $b * 0.114) / 255;
+	@if $luminance > 0.5 {
+		@return black;
+	} @else {
+		@return white;
+	}
+}
+
+/// Get a surface color level from the $surfaces map
+/// Usage: surface(2)
+@function surface($level) {
+	@return map.get($surfaces, $level);
 }
